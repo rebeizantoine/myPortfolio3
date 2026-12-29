@@ -1,0 +1,23 @@
+.projects {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: var(--section) var(--gutter);
+}
+
+.projects > h2 {
+  margin-bottom: calc(-1 * clamp(1.5rem, 4vw, 3rem));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (max-width: 40rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

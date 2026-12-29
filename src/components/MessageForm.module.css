@@ -1,0 +1,96 @@
+.card {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.topics legend,
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.topics input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.topics span {
+  display: block;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.topics span:hover {
+  border-color: var(--petrol);
+}
+
+.topics input:checked + span {
+  border-color: var(--petrol);
+  color: var(--white);
+  background: var(--petrol);
+}
+
+.topics input:focus-visible + span {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.card textarea {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 4px;
+  color: inherit;
+  font-size: 1.125rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.actions a {
+  flex: 1 1 11rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--petrol);
+  border-radius: 4px;
+  color: var(--petrol);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.actions a:first-child {
+  color: var(--white);
+  background: var(--petrol);
+}
+
+.actions a:hover {
+  border-color: var(--link);
+  color: var(--white);
+  background: var(--link);
+}

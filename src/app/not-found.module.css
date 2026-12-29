@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  max-width: var(--page);
+  min-height: 65vh;
+  margin-inline: auto;
+  padding: var(--gutter);
+  font-size: 1.1875rem;
+}

@@ -1,0 +1,15 @@
+.button {
+  min-width: 8.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  color: inherit;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--ink);
+  background: var(--white);
+}

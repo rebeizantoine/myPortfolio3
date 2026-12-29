@@ -1,0 +1,104 @@
+.contact {
+  color: var(--ink);
+  background: var(--signal);
+}
+
+/* The usual focus colour is the same yellow as this section. */
+.contact :focus-visible {
+  outline-color: var(--link);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: var(--section) var(--gutter);
+}
+
+.contact h2 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  max-width: 28rem;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.address span {
+  overflow-wrap: anywhere;
+}
+
+.profiles {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-weight: 650;
+}
+
+.profiles a {
+  padding-block: 0.35rem;
+  color: inherit;
+}
+
+.setup {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  color: var(--white);
+  background: var(--petrol);
+}
+
+.bottom {
+  color: var(--petrol-soft);
+  background: var(--petrol);
+}
+
+.bottomInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter);
+}
+
+.cvs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.cvs a {
+  padding-block: 0.35rem;
+  color: var(--white);
+}
+
+@media (max-width: 56rem) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomInner {
+    flex-direction: column;
+    align-items: start;
+  }
+}
