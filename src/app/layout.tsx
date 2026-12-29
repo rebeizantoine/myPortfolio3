@@ -13,12 +13,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: title, template: `%s | ${profile.name}` },
   description: profile.description,
+  // The same pages also exist at the address of the AI server. This one is the original.
+  alternates: { canonical: './' },
   openGraph: { title, description: profile.description, type: 'website', images: ['/og.jpg'] },
   twitter: { card: 'summary_large_image' },
 };
-
-/** Pages are rebuilt once a day, which keeps the copyright year right without a new deploy. */
-export const revalidate = 86400;
 
 export const viewport: Viewport = { themeColor: '#0d3b45' };
 

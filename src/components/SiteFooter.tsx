@@ -1,6 +1,7 @@
 import { cvs, profile } from '@/content/profile';
 import { visitCounterId } from '@/visits';
 import { CopyEmail } from './CopyEmail';
+import { CurrentYear } from './CurrentYear';
 import { MessageForm } from './MessageForm';
 import styles from './SiteFooter.module.css';
 
@@ -44,7 +45,7 @@ export function SiteFooter() {
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
           <p>
-            © {new Date().getFullYear()} {profile.name}
+            © <CurrentYear builtIn={new Date().getFullYear()} /> {profile.name}
           </p>
           <p className={styles.cvs}>
             {cvs.map(({ label, path, language }) => (

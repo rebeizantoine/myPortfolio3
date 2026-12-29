@@ -1,13 +1,19 @@
 import { fitRequestSchema, type FitError } from '@/fit';
 import { checkFit } from '@/server/checkFit';
+import { corsHeaders } from '@/server/cors';
 import { ModelError } from '@/server/openRouter';
 import { isRateLimited } from '@/server/rateLimit';
 
 export const maxDuration = 60;
 
-const fail = (error: FitError, status: number) => Response.json({ error }, { status });
+export function OPTIONS(request: Request) {
+  return new Response(null, { status: 204, headers: corsHeaders(request) });
+}
 
 export async function POST(request: Request) {
+  const headers = corsHeaders(request);
+  const fail = (error: FitError, status: number) => Response.json({ error }, { status, headers });
+
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return fail('unavailable', 503);
 
@@ -19,7 +25,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await checkFit(parsed.data, apiKey);
-    return result ? Response.json(result) : fail('not_a_job', 422);
+    return result ? Response.json(result, { headers }) : fail('not_a_job', 422);
   } catch (error) {
     if (!(error instanceof ModelError)) throw error;
     // The visitor's text is never logged.

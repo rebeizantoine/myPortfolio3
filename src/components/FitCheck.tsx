@@ -34,9 +34,12 @@ const errors: Record<FitError, string> = {
   unavailable: 'The check isn’t working right now. Try again in a minute, or contact me directly.',
 };
 
+/** Empty when this site runs its own server. */
+const apiUrl = process.env.NEXT_PUBLIC_FIT_API_URL ?? '';
+
 async function requestFit(kind: FitKind, text: string): Promise<FitResult | FitError> {
   try {
-    const response = await fetch('/api/fit/', {
+    const response = await fetch(`${apiUrl}/api/fit/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind, text }),

@@ -35,7 +35,7 @@ Without `OPENROUTER_API_KEY`, the published site hides this section. `npm run de
 | `src/app` | Pages, sitemap and robots file |
 | `src/server` | The fit check: facts, prompts, OpenRouter client and rate limit |
 | `src/components` | The interface. Each component has its own CSS module |
-| `tests` | Tests for the calculations and the API |
+| `tests` | Tests for the calculations, the messages and the API |
 | `public/media` | Screenshots, portrait and demo videos |
 
 ## Common changes
@@ -58,10 +58,17 @@ The published site reports visits, CV downloads, WhatsApp, email and LinkedIn cl
 
 ## Deploy
 
-The fit check needs a server, so the site runs on Vercel rather than GitHub Pages.
+The site and the AI run in two places:
 
-1. Import the repository at vercel.com. The default settings work.
-2. Add `OPENROUTER_API_KEY`, `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_WHATSAPP_NUMBER` under **Settings → Environment Variables**, then redeploy.
-3. Add the domain under **Settings → Domains** and follow the DNS steps shown there.
+| What | Where | Updated by |
+| --- | --- | --- |
+| The site | GitHub Pages, at antoinerebeiz.site | Every push to `main`, through `.github/workflows/pages.yml` |
+| The AI (`/api/fit`) | Vercel, project `antoine-portfolio` | `npx vercel --prod` |
 
-Every push to `main` is checked by `.github/workflows/ci.yml` and published by Vercel.
+The AI needs a server because the OpenRouter key must stay secret. Files ending in `.server.ts` are left out of the GitHub Pages build.
+
+**GitHub settings:** under **Settings → Pages**, the source is **GitHub Actions**. Under **Settings → Secrets and variables → Actions → Variables**, add `CONTACT_EMAIL` and `WHATSAPP_NUMBER`. Both are public on the site.
+
+**Vercel settings:** add `OPENROUTER_API_KEY` under **Settings → Environment Variables**.
+
+Run `npx vercel --prod` after changing `src/content` or `src/server`, so the AI knows the new facts. If the Vercel address changes, update it in `pages.yml`. Only the site's own domain may call the API from a browser; the list is in `src/server/cors.ts`.

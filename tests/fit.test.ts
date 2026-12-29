@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { POST } from '@/app/api/fit/route';
+import { OPTIONS, POST } from '@/app/api/fit/route.server';
+import { profile } from '@/content/profile';
 
 const job = 'We need a full-stack developer with React, Node.js and Kubernetes. '.repeat(3);
 let visitor = 0;
@@ -93,5 +94,20 @@ describe('POST /api/fit', () => {
   it('is unavailable without a key', async () => {
     vi.stubEnv('OPENROUTER_API_KEY', '');
     expect((await send({ kind: 'question', text: 'How many years?' })).status).toBe(503);
+  });
+});
+
+describe('calls from the published site', () => {
+  const preflight = (origin: string) =>
+    OPTIONS(new Request('http://localhost/api/fit/', { method: 'OPTIONS', headers: { origin } }));
+
+  it('allows the site and its www address', () => {
+    for (const origin of [profile.siteUrl, profile.siteUrl.replace('://', '://www.')]) {
+      expect(preflight(origin).headers.get('access-control-allow-origin')).toBe(origin);
+    }
+  });
+
+  it('does not allow other websites', () => {
+    expect(preflight('https://example.com').headers.get('access-control-allow-origin')).toBeNull();
   });
 });
